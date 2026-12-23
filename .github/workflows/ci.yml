@@ -1,4 +1,4 @@
-ame: Laboratorio CI
+name: Laboratorio CI
 
 on:
   pull_request:
