@@ -11,13 +11,20 @@ jobs:
       - name: Descargar codigo del repo
         uses: actions/checkout@v4
 
-      - name: Instalar Python
+      - name: Instalar Python (con cache de pip)
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
 
       - name: Instalar herramientas
         run: pip install -r requirements.txt
 
-      - name: Ejecutar tests
-        run: pytest
+      - name: Ejecutar tests y guardar informe
+        run: pytest | tee informe-tests.txt
+
+      - name: Subir artefacto del informe
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-tests
+          path: informe-tests.txt
