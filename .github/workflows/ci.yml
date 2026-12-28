@@ -19,6 +19,9 @@ jobs:
 
       - name: Instalar herramientas
         run: pip install -r requirements.txt
+        
+      - name: Comprobar estilo con Ruff
+        run: ruff check .
 
       - name: Ejecutar tests y guardar informe
         run: pytest | tee informe-tests.txt
