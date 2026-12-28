@@ -23,8 +23,10 @@ jobs:
       - name: Comprobar estilo con Ruff
         run: ruff check .
 
-      - name: Ejecutar tests y guardar informe
-        run: pytest | tee informe-tests.txt
+      - name: Ejecutar tests con cobertura
+        run: pytest --cov=app --cov-fail-under=80 | tee informe-tests.txt
+     # - name: Ejecutar tests y guardar informe
+     #   run: pytest | tee informe-tests.txt
 
       - name: Subir artefacto del informe
         uses: actions/upload-artifact@v4
