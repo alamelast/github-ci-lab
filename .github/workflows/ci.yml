@@ -16,7 +16,10 @@ jobs:
         with:
           python-version: "3.12"
           cache: "pip"
-
+          
+      - name: Instalar dependencias
+        run: pip install pytest pytest-cov ruff
+        
       - name: Instalar herramientas
         run: pip install -r requirements.txt
         
